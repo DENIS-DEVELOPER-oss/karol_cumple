@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 142, 180, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 80% 80%, rgba(138, 61, 240, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 70%, rgba(255, 213, 107, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse at center, #2a0d4d 0%, #160632 35%, #08021a 70%, #02000a 100%);
+  background-attachment: fixed;
+  color: #fff;
+  font-family: var(--font-playfair), serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Shared text shine helper */
+.text-shine {
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Conic photo frame */
+.conic-frame {
+  background: conic-gradient(
+    from 0deg,
+    #ffd56b,
+    #ff4d8d,
+    #8a3df0,
+    #4dd0ff,
+    #ffd56b
+  );
+}
+
+/* Soft floating nebulas */
+.nebula {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatNebula 20s ease-in-out infinite alternate;
+}
+.nebula.pink {
+  background: radial-gradient(circle, #ff4d8d 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
+}
+.nebula.purple {
+  background: radial-gradient(circle, #8a3df0 0%, transparent 70%);
+  bottom: -200px;
+  right: -200px;
+  animation-delay: -10s;
+}
+.nebula.gold {
+  background: radial-gradient(circle, #ffd56b 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  opacity: 0.2;
+}
+@keyframes floatNebula {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(80px, -60px) scale(1.15);
+  }
+}
+
+/* Hearts rising */
+.heart-float {
+  position: fixed;
+  bottom: -50px;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Cursor sparkles */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff 0%, #ffd56b 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+  animation: sparkleFade 1.2s ease-out forwards;
+}
+@keyframes sparkleFade {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Magical halo around photo */
+.photo-halo {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 213, 107, 0.35) 0%,
+    rgba(255, 142, 180, 0.25) 35%,
+    rgba(138, 61, 240, 0.15) 60%,
+    transparent 75%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  animation: haloPulse 4s ease-in-out infinite;
+}
+@keyframes haloPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Gentle floating motion for photo */
+.gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Orbiting magical particles */
+.orbit-ring {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbitSpin 18s linear infinite;
+}
+.orbit-ring.reverse {
+  animation: orbitSpin 24s linear infinite reverse;
+  inset: -55px;
+}
+.orbit-ring .orb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffd56b 50%, transparent 80%);
+  box-shadow: 0 0 14px #ffd56b, 0 0 28px rgba(255, 213, 107, 0.6);
+  animation: orbTwinkle 2.4s ease-in-out infinite;
+}
+.orbit-ring .orb.pink {
+  background: radial-gradient(circle, #fff 0%, #ff8eb4 50%, transparent 80%);
+  box-shadow: 0 0 14px #ff8eb4, 0 0 28px rgba(255, 142, 180, 0.6);
+}
+.orbit-ring .orb.violet {
+  background: radial-gradient(circle, #fff 0%, #c896ff 50%, transparent 80%);
+  box-shadow: 0 0 14px #c896ff, 0 0 28px rgba(200, 150, 255, 0.6);
+}
+.orbit-ring .orb.cyan {
+  background: radial-gradient(circle, #fff 0%, #4dd0ff 50%, transparent 80%);
+  box-shadow: 0 0 14px #4dd0ff, 0 0 28px rgba(77, 208, 255, 0.6);
+}
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.6); }
+}
+
+/* Twinkling decorative stars */
+.twinkle-star {
+  position: absolute;
+  pointer-events: none;
+  color: #fff;
+  filter: drop-shadow(0 0 6px #ffd56b);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(180deg); }
+}
